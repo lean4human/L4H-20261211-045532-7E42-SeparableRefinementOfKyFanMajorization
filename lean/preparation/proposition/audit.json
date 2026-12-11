@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Natural dimensions include zero. An empty factor gives an empty tensor space and empty spectrum. Zero and singular positive semidefinite operators are permitted in every dimension.",
+      "clause": "positive-inputs",
+      "conclusion": "The target asks the requested inequality for arbitrary quadruples of positive semidefinite operators in arbitrary finite-dimensional complex spaces. The four spectral witnesses describe the data used to form the two tensor sums.",
+      "definitions": "The positiveSpectrum predicate combines Hermitian symmetry, a nonincreasing nonnegative real list, and equality of characteristic polynomials with that list as a diagonal. The finite-dimensional Hermitian spectral theorem identifies this with positive semidefiniteness and the actual ordered spectrum.",
+      "dependencies": "Finite-dimensional Hermitian spectral theory and invariance under orthonormal basis changes justify the matrix encoding. The target imports Mathlib and uses its complex matrices and characteristic polynomials.",
+      "hypotheses": "Each matrix separately satisfies positiveSpectrum. The two A matrices act on the first space and the two B matrices on the second space. The input lists carry no unit-trace, equal paired spectra, or rank conditions.",
+      "nonvacuity": "Every positive semidefinite complex matrix has a real nonnegative ordered spectrum with all its multiplicities, which supplies the spectral list satisfying the characteristic polynomial equality. Identity and zero matrices in positive dimensions are admissible.",
+      "quantifiers": "The two natural dimensions are independently universal. The two pairs of complex matrices and their four real spectral vectors are universally quantified before the implications, with the appropriate factor dimension for each pair.",
+      "scope_and_credit": "Pages seven and thirty of the fixed paper establish the complex finite-dimensional setting, positivity, and arbitrary ranks of the question posed by Mohammad A. Alhejji and Emanuel Knill in Section Six item three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated and zero eigenvalues are included with all their multiplicities. The empty list and constant characteristic polynomial one are appropriate for dimension zero.",
+      "clause": "ordered-spectra",
+      "conclusion": "Each admissible spectral list is precisely the tuple of eigenvalues of the corresponding operator in the order and with the multiplicity required by the paper for its decreasing diagonal representative.",
+      "definitions": "A characteristic polynomial equal to that of the diagonal real list has the same roots with their algebraic multiplicities. Antitone makes the list nonincreasing and preserves repeated eigenvalues.",
+      "dependencies": "The correspondence uses Hermitian diagonalizability, roots of the characteristic polynomial with multiplicity, and the total order on finite lists. Mathlib supplies the matrix operations and Antitone.",
+      "hypotheses": "Hermitian symmetry guarantees self-adjointness and real eigenvalues. The pointwise nonnegative bound on the list encodes positive semidefiniteness together with the characteristic polynomial condition.",
+      "nonvacuity": "The spectral theorem supplies a sorted real eigenvalue list for each Hermitian input. Its nonnegative entries follow from positivity, and its characteristic polynomial is the product of the corresponding linear factors.",
+      "quantifiers": "The local predicate accepts an arbitrary natural dimension, arbitrary complex square matrix, and arbitrary real list indexed by its finite ordered set. The same definition applies to all four input matrices.",
+      "scope_and_credit": "Pages five and seven of the paper define the eigenvalue tuple with multiplicities in nonincreasing order. Page eight applies that tuple to the decreasing diagonal representative.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The entry formulas work with zero entries, repeated eigenvalues, singular matrices and arbitrary dimensions including empty factor spaces. They require no inverses or distinct eigenvalues.",
+      "clause": "tensor-sums",
+      "conclusion": "T represents the original sum of two tensor products on the left of the paper equation. D represents the sum of the two products of factorwise decreasing diagonal operators on the right. The later comparison puts T on the majorized side.",
+      "definitions": "The entry of T at a pair of row and column indices is the sum of two products of corresponding factor entries. The entry of the diagonal D is the sum of the two products of the corresponding input eigenvalues.",
+      "dependencies": "The algebraic correspondence follows from the usual entry formula for the Kronecker product and the fact that a product of diagonal factors is diagonal in the product basis. Matrix.of and Matrix.diagonal express these constructions.",
+      "hypotheses": "The two operators in each factor share its matrix space and its fixed coordinate basis. Their ordered spectral lists are bound to their actual characteristic polynomials by the four positiveSpectrum assumptions.",
+      "nonvacuity": "For every admissible input the construction gives two concrete matrices on the product index set. Every input has such a matrix representation in a fixed ordered orthonormal basis.",
+      "quantifiers": "Both tensor sums are determined from the same four universally quantified positive semidefinite inputs and the four ordered input spectral tuples for every possible pair of factor dimensions.",
+      "scope_and_credit": "Alhejji and Knill explicitly ask about these two tensor sums as the separable refinement of Ky Fan’s relation on page thirty, Section Six item three, Equation Six dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cardinality of the product of the factor index sets equals the product of their two dimensions. If either is zero the spectra are empty. Repeated output eigenvalues are preserved throughout.",
+      "clause": "aligned-basis-and-output-spectra",
+      "conclusion": "The two output lists represent the full nonincreasing spectra of the respective original and aligned sums, preserving multiplicities regardless of the choice of finite index representation.",
+      "definitions": "The common coordinate bases within the factors are used in forming D. Its product-index diagonal entries need not themselves be sorted. A separate antitone list with the same characteristic polynomial gives its decreasing spectrum.",
+      "dependencies": "Finite-dimensional spectral theory, characteristic polynomial factorization, and finite product cardinality justify the representation. The target uses Mathlib for all these matrix and list expressions.",
+      "hypotheses": "The input matrices are Hermitian, so both tensor products and their sum are Hermitian. D is Hermitian as a real diagonal matrix. Their spectrum lists therefore exist as ordered real vectors.",
+      "nonvacuity": "Both constructed matrices are self-adjoint. The spectral theorem supplies sorted real lists of length equal to their matrix size, with the corresponding characteristic polynomials, for every admitted input. Consequently the universal comparison is substantive.",
+      "quantifiers": "The target quantifies over all real output lists at the product dimension. It binds the first list to T and the second list to D using their characteristic polynomials and their antitone order.",
+      "scope_and_credit": "Perfect alignment is defined on page five of the paper and the fixed basis decreasing diagonal convention appears on page eight. The two output spectra are those explicitly compared in Equation Six dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the product dimension is zero or one there are no positive proper prefix lengths. The total sum equality remains in the target, and the full empty sums are both zero in dimension zero.",
+      "clause": "majorization",
+      "conclusion": "The partial sum of the original spectrum is at most that of the aligned spectrum for all proper prefixes. Equality of the entire sums completes the majorization relation with the exact direction requested by the original source.",
+      "definitions": "Filtering all zero-based finite indices by having index value less than the prefix length selects exactly that many leading positions. Antitone makes these positions the first entries of the ordered spectral vector.",
+      "dependencies": "Mathlib finite index filters and finite real sums encode the proper-prefix and total-sum conditions. Their interpretation is the ordinary definition of majorization, using sorted finite vectors.",
+      "hypotheses": "Both real vectors have length equal to the tensor product dimension. Their antitone order and characteristic polynomial identities already bind them to the two respective Hermitian sums.",
+      "nonvacuity": "For a product dimension of at least two there are genuine proper prefixes to compare. Each sorted spectral list exists for every admissible input, and the total sum condition expresses equality of the two traces.",
+      "quantifiers": "For every positive natural prefix length strictly smaller than the product dimension the target requires the inequality, and a conjunction requires equality of the full sums for every admitted pair of output spectra.",
+      "scope_and_credit": "Page eight defines majorization by Equation Two dot One and equality of totals. Page thirty asks this direction for arbitrary ranks, while crediting Nielsen and Kempe with the affirmative special case of both second-factor operators having rank one.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "71a3767972e72d93806b77e3df25401564c973b68573b3ffdfbef07b0bebbf65",
+  "repository": "lean4human/L4H-20261211-045532-7E42-SeparableRefinementOfKyFanMajorization",
+  "reviewer_operation": "site-review--ylipCbTAxUs-OUGV84zZRbJ8hAbx5k0Z3YWcFw0xGs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed Alhejji and Knill paper, arXiv version 2307.06894v3 dated March 5, 2024, was read directly at pages five, seven, eight, thirty and thirty-one. Section Six item three explicitly asks the general relation between the ordered spectra of the original and factorwise aligned tensor sums. The target represents the independent dimensions, all four positive semidefinite inputs, exact multiplicity-preserving input and output spectral lists, common ordered basis in each factor, the two tensor sum constructions, every proper partial sum with the requested inequality direction and equality of total sums. The rank-one case credited to Nielsen and Kempe is established background. The other concluding items are separate questions. The two language versions and the frozen manuscript agree, and all nineteen formulas in each language have been compared with the same-version KaTeX rendering records. The zero-dimensional extension holds for empty spectra. No substantive source clause is absent from the formal target.",
+  "source_digest": "5ab8d30428f3b5307d889235239980d9b301f29aceefae7a7e002324e4580c67",
+  "target_id": "proposition"
+}
