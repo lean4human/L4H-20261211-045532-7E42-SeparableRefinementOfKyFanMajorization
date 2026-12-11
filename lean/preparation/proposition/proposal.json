@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m,n$ be arbitrary finite dimensions. Let $A_0,A_1$ be positive semidefinite operators on $\\mathbb C^m$ and let $B_0,B_1$ be positive semidefinite operators on $\\mathbb C^n$. All four are self-adjoint with nonnegative eigenvalues, with arbitrary traces and ranks.",
+      "id": "positive-inputs",
+      "lean_fragment": "let positiveSpectrum := fun (d : ℕ) (M : Matrix (Fin d) (Fin d) ℂ)\n      (s : Fin d → ℝ) =>\n    M.IsHermitian ∧ Antitone s ∧ (∀ i, 0 ≤ s i) ∧\n      M.charpoly = (Matrix.diagonal (fun i => (s i : ℂ))).charpoly\n  ∀ (m n : ℕ)\n    (A0 A1 : Matrix (Fin m) (Fin m) ℂ)\n    (B0 B1 : Matrix (Fin n) (Fin n) ℂ)\n    (a0 a1 : Fin m → ℝ) (b0 b1 : Fin n → ℝ),\n    positiveSpectrum m A0 a0 →\n    positiveSpectrum m A1 a1 →\n    positiveSpectrum n B0 b0 →\n    positiveSpectrum n B1 b1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a self-adjoint operator $S$ on a $d$-dimensional space, write\n$$\n\\lambda(S)=(\\lambda_1(S),\\ldots,\\lambda_d(S)),\\qquad\n\\lambda_1(S)\\ge\\cdots\\ge\\lambda_d(S)\n$$\nfor its eigenvalues counted with multiplicity.",
+      "id": "ordered-spectra",
+      "lean_fragment": "M.IsHermitian ∧ Antitone s ∧ (∀ i, 0 ≤ s i) ∧\n      M.charpoly = (Matrix.diagonal (fun i => (s i : ℂ))).charpoly",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every pair of finite-dimensional complex inner product spaces and every quadruple of positive semidefinite operators satisfying the assumptions below, does the majorization relation\n$$\n\\lambda(A_0\\otimes B_0+A_1\\otimes B_1)\n\\preceq\n\\lambda(A_0^\\downarrow\\otimes B_0^\\downarrow+A_1^\\downarrow\\otimes B_1^\\downarrow)\n$$\nhold?",
+      "id": "tensor-sums",
+      "lean_fragment": "let T : Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ :=\n      Matrix.of (fun i j =>\n        A0 i.1 j.1 * B0 i.2 j.2 + A1 i.1 j.1 * B1 i.2 j.2)\n    let D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ :=\n      Matrix.diagonal (fun i =>\n        ((a0 i.1 * b0 i.2 + a1 i.1 * b1 i.2 : ℝ) : ℂ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use a fixed ordered orthonormal basis in each factor and let $S^\\downarrow$ be the diagonal operator in that basis with entries $\\lambda_i(S)$. In particular, the two diagonal operators in each factor use the same basis. The symbol $\\otimes$ denotes the tensor product of operators.",
+      "id": "aligned-basis-and-output-spectra",
+      "lean_fragment": "let D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ :=\n      Matrix.diagonal (fun i =>\n        ((a0 i.1 * b0 i.2 + a1 i.1 * b1 i.2 : ℝ) : ℂ))\n    ∀ (x y : Fin (m * n) → ℝ),\n      Antitone x → Antitone y →\n      T.charpoly = (Matrix.diagonal (fun i => (x i : ℂ))).charpoly →\n      D.charpoly = (Matrix.diagonal (fun i => (y i : ℂ))).charpoly →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For real vectors $x,y$ of the same length $d$, write $x^\\downarrow,y^\\downarrow$ for their nonincreasing rearrangements. The relation $x\\preceq y$ means\n$$\n\\sum_{i=1}^{k} x_i^\\downarrow\\le\\sum_{i=1}^{k} y_i^\\downarrow\n\\quad(1\\le k<d),\\qquad\n\\sum_{i=1}^{d}x_i^\\downarrow=\\sum_{i=1}^{d}y_i^\\downarrow .\n$$\nIn the proposed relation the spectral vectors have length $mn$.",
+      "id": "majorization",
+      "lean_fragment": "(∀ k : ℕ, 0 < k → k < m * n →\n        Finset.sum (Finset.univ.filter (fun i : Fin (m * n) => i.val < k)) x ≤\n          Finset.sum (Finset.univ.filter (fun i : Fin (m * n) => i.val < k)) y) ∧\n      Finset.sum Finset.univ x = Finset.sum Finset.univ y",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-66b8c54619c5fef6547d56caa2f9c9f1641e3bc6",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement covers any two finite dimensional complex inner product spaces and two positive semidefinite operators on each, with arbitrary traces and ranks. It asks that every proper ordered spectral prefix sum of the original tensor sum be at most that of the factorwise aligned sum, with equality of totals.",
+      "credit": "Mohammad A. Alhejji and Emanuel Knill pose this question in Section Six, item three, Equation Six dot One of Towards a resolution of the spin alignment problem, in the arXiv version dated March 5, 2024, pages thirty and thirty-one. The authors credit M. A. Nielsen and J. Kempe with the affirmative case where both second-factor operators have rank one, referring to their 2001 work Separable states are more disordered globally than locally.",
+      "motivation": "Fan’s majorization relation motivates asking whether the spectrum of the sum of two positive tensor products is most concentrated when the spectra of both pairs of factors are aligned independently. The authors suggest that an affirmative answer could help prove a separable version of the strong spin alignment conjecture.",
+      "statement": "For every pair of finite-dimensional complex inner product spaces and every quadruple of positive semidefinite operators satisfying the assumptions below, does the majorization relation\n$$\n\\lambda(A_0\\otimes B_0+A_1\\otimes B_1)\n\\preceq\n\\lambda(A_0^\\downarrow\\otimes B_0^\\downarrow+A_1^\\downarrow\\otimes B_1^\\downarrow)\n$$\nhold?\n\nThe authors report that the special case $\\operatorname{rank}(B_0)=\\operatorname{rank}(B_1)=1$ has an affirmative answer by a characterization of separable states due to Nielsen and Kempe. They ask whether the relation holds for arbitrary ranks.",
+      "title": "Alhejji and Knill’s question on the separable refinement of Ky Fan’s majorization relation"
+    },
+    "zh": {
+      "contribution": "该命题完整形式化任意两个有限维复内积空间及其上两对迹与秩均任意的半正定算子。目标要求原张量积之和的非增谱向量的每一个真前缀和不超过谱对齐后的相应前缀和，并要求总和相等。",
+      "credit": "Mohammad A. Alhejji 与 Emanuel Knill 在二〇二四年三月五日的论文 Towards a resolution of the spin alignment problem 版本第六节结语第三项、第六点一式提出该一般问题，见第三十至三十一页。第二个因子上两个算子均为秩一时的肯定结果，原作者归功于 M. A. Nielsen 与 J. Kempe 在二〇〇一年提出的可分态刻画，见参考文献第二十项。",
+      "motivation": "Fan 主序关系启发了张量积约束下的谱极值问题。研究者询问，若在两个因子中分别按谱对齐，两个张量积之和的谱是否具有最大程度的集中性。原作者指出，一般情形若成立，可能用于证明强自旋对齐猜想的可分版本。",
+      "statement": "对满足下列条件的任意两个有限维复内积空间及其上的四个半正定算子，以下主序关系是否总成立？\n$$\n\\lambda(A_0\\otimes B_0+A_1\\otimes B_1)\n\\preceq\n\\lambda(A_0^\\downarrow\\otimes B_0^\\downarrow+A_1^\\downarrow\\otimes B_1^\\downarrow)\n$$\n\n原作者指出，由 Nielsen 与 Kempe 对可分态的刻画可知，特殊情形 $\\operatorname{rank}(B_0)=\\operatorname{rank}(B_1)=1$ 的答案为肯定。他们询问该关系对任意秩是否仍成立。",
+      "title": "Alhejji 与 Knill 关于 Ky Fan 主序关系的可分情形细化问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-045532-7E42-SeparableRefinementOfKyFanMajorization",
+  "review_scope": {
+    "boundary_cases": "Zero-dimensional spaces, rank-zero and singular operators, repeated eigenvalues, and one-dimensional tensor product spaces are all included. In dimensions zero and one there is no proper positive prefix length. Equality of the total sums remains required.",
+    "correspondence": {
+      "conclusion": "Every proper sorted spectral prefix sum of the original tensor sum is at most the corresponding sum of the independently aligned tensor sum, and their total sums agree. This is the relation asked on page thirty.",
+      "correspondence": "The four ordered nonnegative real input lists have the characteristic polynomials of the respective Hermitian input matrices. The two sums are represented entrywise on tensor product indices, with the aligned sum diagonal in the product basis. Two real antitone output lists having the respective characteristic polynomials record the full ordered spectra. The finite sums give spectral majorization.",
+      "definitions": "Eigenvalues are counted with multiplicity in nonincreasing order. The decreasing diagonal representatives are defined in a fixed ordered orthonormal basis in each factor. Majorization uses all proper sorted partial sums with equality of full sums.",
+      "hypotheses": "The paper allows arbitrary finite dimensional complex inner product spaces, with two positive semidefinite operators on each factor. The general question allows arbitrary ranks and traces and does not demand paired equality of spectra.",
+      "reviewer": "site-review--ylipCbTAxUs-OUGV84zZRbJ8hAbx5k0Z3YWcFw0xGs",
+      "scope": "The target is the general rank question in concluding item three. Item one concerns ordered-word trace domination and Schatten norms, and item two asks about algebraic approximations of Fan norms. The rank-one result in item three is an established special case credited to Nielsen and Kempe.",
+      "source_statement": "The fixed arXiv version dated March 5, 2024, in Section Six item three, Equation Six dot One, asks whether the ordered spectrum of the sum of two positive tensor products is majorized by the spectrum obtained after decreasing spectral alignment independently in each factor."
+    },
+    "dependencies": "The source correspondence uses finite-dimensional Hermitian spectral theory, characteristic polynomials with multiplicities, Kronecker product entries, and ordinary finite-sum majorization. The target imports Mathlib alone. The fixed target has undergone a static source correspondence review, with elaboration reserved for the server and topic repository CI.",
+    "domains": "The matrix representation covers all finite dimensional complex inner product spaces in orthonormal bases, using independent natural dimensions for the two factor matrix types, product indices for the tensor space, and real vectors of the corresponding cardinalities for the spectra.",
+    "nonvacuity": "Every positive semidefinite input has a nonincreasing nonnegative real spectral list with its full multiplicities. Both constructed sums are Hermitian, so real ordered output lists exist for every admitted input. This follows from the usual spectral theorem and ensures the output implications carry the full universal scope.",
+    "preparer": "site-publication-66b8c54619c5fef6547d56caa2f9c9f1641e3bc6",
+    "reviewer": "site-review--ylipCbTAxUs-OUGV84zZRbJ8hAbx5k0Z3YWcFw0xGs",
+    "source_sha256": "5ab8d30428f3b5307d889235239980d9b301f29aceefae7a7e002324e4580c67",
+    "target_digest": "16c33c2f48db0088ad56626ea7d575550e378c7a69eaa69458001a733f21a88a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammad A. Alhejji",
+      "Emanuel Knill"
+    ],
+    "locator": "Towards a resolution of the spin alignment problem, arXiv version dated March 5, 2024, Section Six, concluding remarks, item three, Equation Six dot One, PDF pages 30 and 31. The definitions of spectral order, decreasing diagonalization and majorization are on PDF pages 5, 7 and 8.",
+    "path": "README.md",
+    "prior_credit": "Alhejji and Knill pose the general question. They attribute the affirmative rank-one case for the second pair of operators to a characterization of separable states by M. A. Nielsen and J. Kempe, reference twenty of the paper.",
+    "revision": "66b8c54619c5fef6547d56caa2f9c9f1641e3bc6",
+    "sha256": "5ab8d30428f3b5307d889235239980d9b301f29aceefae7a7e002324e4580c67"
+  },
+  "source_digest": "5ab8d30428f3b5307d889235239980d9b301f29aceefae7a7e002324e4580c67",
+  "sources": {
+    "README.md": {
+      "sha256": "5ab8d30428f3b5307d889235239980d9b301f29aceefae7a7e002324e4580c67"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let positiveSpectrum := fun (d : ℕ) (M : Matrix (Fin d) (Fin d) ℂ)\n      (s : Fin d → ℝ) =>\n    M.IsHermitian ∧ Antitone s ∧ (∀ i, 0 ≤ s i) ∧\n      M.charpoly = (Matrix.diagonal (fun i => (s i : ℂ))).charpoly\n  ∀ (m n : ℕ)\n    (A0 A1 : Matrix (Fin m) (Fin m) ℂ)\n    (B0 B1 : Matrix (Fin n) (Fin n) ℂ)\n    (a0 a1 : Fin m → ℝ) (b0 b1 : Fin n → ℝ),\n    positiveSpectrum m A0 a0 →\n    positiveSpectrum m A1 a1 →\n    positiveSpectrum n B0 b0 →\n    positiveSpectrum n B1 b1 →\n    let T : Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ :=\n      Matrix.of (fun i j =>\n        A0 i.1 j.1 * B0 i.2 j.2 + A1 i.1 j.1 * B1 i.2 j.2)\n    let D : Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ :=\n      Matrix.diagonal (fun i =>\n        ((a0 i.1 * b0 i.2 + a1 i.1 * b1 i.2 : ℝ) : ℂ))\n    ∀ (x y : Fin (m * n) → ℝ),\n      Antitone x → Antitone y →\n      T.charpoly = (Matrix.diagonal (fun i => (x i : ℂ))).charpoly →\n      D.charpoly = (Matrix.diagonal (fun i => (y i : ℂ))).charpoly →\n      (∀ k : ℕ, 0 < k → k < m * n →\n        Finset.sum (Finset.univ.filter (fun i : Fin (m * n) => i.val < k)) x ≤\n          Finset.sum (Finset.univ.filter (fun i : Fin (m * n) => i.val < k)) y) ∧\n      Finset.sum Finset.univ x = Finset.sum Finset.univ y\n",
+    "state": "preparing",
+    "target_digest": "16c33c2f48db0088ad56626ea7d575550e378c7a69eaa69458001a733f21a88a"
+  },
+  "target_id": "proposition"
+}
