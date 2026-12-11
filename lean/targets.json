@@ -24,6 +24,30 @@
           "value": "本题询问，在两个张量因子内分别依谱对齐，是否能同时最大化张量积之和的有序特征值的各部分和，并保持总和相等。若成立，即在张量积约束下细化了 Fan 主序关系，并可能用于证明强自旋对齐猜想的可分版本。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero-dimensional spaces, rank-zero and singular operators, repeated eigenvalues, and one-dimensional tensor product spaces are all included. In dimensions zero and one there is no proper positive prefix length. Equality of the total sums remains required.",
+        "correspondence": {
+          "conclusion": "Every proper sorted spectral prefix sum of the original tensor sum is at most the corresponding sum of the independently aligned tensor sum, and their total sums agree. This is the relation asked on page thirty.",
+          "correspondence": "The four ordered nonnegative real input lists have the characteristic polynomials of the respective Hermitian input matrices. The two sums are represented entrywise on tensor product indices, with the aligned sum diagonal in the product basis. Two real antitone output lists having the respective characteristic polynomials record the full ordered spectra. The finite sums give spectral majorization.",
+          "definitions": "Eigenvalues are counted with multiplicity in nonincreasing order. The decreasing diagonal representatives are defined in a fixed ordered orthonormal basis in each factor. Majorization uses all proper sorted partial sums with equality of full sums.",
+          "hypotheses": "The paper allows arbitrary finite dimensional complex inner product spaces, with two positive semidefinite operators on each factor. The general question allows arbitrary ranks and traces and does not demand paired equality of spectra.",
+          "reviewer": "site-review--ylipCbTAxUs-OUGV84zZRbJ8hAbx5k0Z3YWcFw0xGs",
+          "scope": "The target is the general rank question in concluding item three. Item one concerns ordered-word trace domination and Schatten norms, and item two asks about algebraic approximations of Fan norms. The rank-one result in item three is an established special case credited to Nielsen and Kempe.",
+          "source_statement": "The fixed arXiv version dated March 5, 2024, in Section Six item three, Equation Six dot One, asks whether the ordered spectrum of the sum of two positive tensor products is majorized by the spectrum obtained after decreasing spectral alignment independently in each factor."
+        },
+        "dependencies": "The source correspondence uses finite-dimensional Hermitian spectral theory, characteristic polynomials with multiplicities, Kronecker product entries, and ordinary finite-sum majorization. The target imports Mathlib alone. The fixed target has undergone a static source correspondence review, with elaboration reserved for the server and topic repository CI.",
+        "domains": "The matrix representation covers all finite dimensional complex inner product spaces in orthonormal bases, using independent natural dimensions for the two factor matrix types, product indices for the tensor space, and real vectors of the corresponding cardinalities for the spectra.",
+        "evidence": {
+          "audit_sha256": "2d8f8aa5cc6f02bde98e66ef38d67d6ef789a8ace9394b067075b97e2bf1472e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "71a3767972e72d93806b77e3df25401564c973b68573b3ffdfbef07b0bebbf65"
+        },
+        "nonvacuity": "Every positive semidefinite input has a nonincreasing nonnegative real spectral list with its full multiplicities. Both constructed sums are Hermitian, so real ordered output lists exist for every admitted input. This follows from the usual spectral theorem and ensures the output implications carry the full universal scope.",
+        "preparer": "site-publication-66b8c54619c5fef6547d56caa2f9c9f1641e3bc6",
+        "reviewer": "site-review--ylipCbTAxUs-OUGV84zZRbJ8hAbx5k0Z3YWcFw0xGs",
+        "source_sha256": "5ab8d30428f3b5307d889235239980d9b301f29aceefae7a7e002324e4580c67",
+        "target_digest": "16c33c2f48db0088ad56626ea7d575550e378c7a69eaa69458001a733f21a88a"
+      },
       "source": {
         "authors": [
           "Mohammad A. Alhejji",
@@ -35,7 +59,7 @@
         "revision": "66b8c54619c5fef6547d56caa2f9c9f1641e3bc6",
         "sha256": "5ab8d30428f3b5307d889235239980d9b301f29aceefae7a7e002324e4580c67"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "16c33c2f48db0088ad56626ea7d575550e378c7a69eaa69458001a733f21a88a"
     }
   }
