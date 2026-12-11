@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-045532-7E42-SeparableRefinementOfKyFanMajorization",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of finite-dimensional complex inner product spaces and every quadruple of positive semidefinite operators satisfying the assumptions below, does the majorization relation\n$$\n\\lambda(A_0\\otimes B_0+A_1\\otimes B_1)\n\\preceq\n\\lambda(A_0^\\downarrow\\otimes B_0^\\downarrow+A_1^\\downarrow\\otimes B_1^\\downarrow)\n$$\nhold?\n\nThe authors report that the special case $\\operatorname{rank}(B_0)=\\operatorname{rank}(B_1)=1$ has an affirmative answer by a characterization of separable states due to Nielsen and Kempe. They ask whether the relation holds for arbitrary ranks.",
+          "title": "Alhejji and Knill’s question on the separable refinement of Ky Fan’s majorization relation",
+          "value": "The question asks whether independently aligning the spectra of the two pairs of factors maximizes all partial sums of the ordered spectrum of the sum of the tensor products, with equality of total sums. An affirmative answer would refine Fan’s majorization relation under the tensor product constraint and could be used toward a separable form of the strong spin alignment conjecture."
+        },
+        "zh": {
+          "statement": "对满足下列条件的任意两个有限维复内积空间及其上的四个半正定算子，以下主序关系是否总成立？\n$$\n\\lambda(A_0\\otimes B_0+A_1\\otimes B_1)\n\\preceq\n\\lambda(A_0^\\downarrow\\otimes B_0^\\downarrow+A_1^\\downarrow\\otimes B_1^\\downarrow)\n$$\n\n原作者指出，由 Nielsen 与 Kempe 对可分态的刻画可知，特殊情形 $\\operatorname{rank}(B_0)=\\operatorname{rank}(B_1)=1$ 的答案为肯定。他们询问该关系对任意秩是否仍成立。",
+          "title": "Alhejji 与 Knill 关于 Ky Fan 主序关系的可分情形细化问题",
+          "value": "本题询问，在两个张量因子内分别依谱对齐，是否能同时最大化张量积之和的有序特征值的各部分和，并保持总和相等。若成立，即在张量积约束下细化了 Fan 主序关系，并可能用于证明强自旋对齐猜想的可分版本。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohammad A. Alhejji",
+          "Emanuel Knill"
+        ],
+        "locator": "Towards a resolution of the spin alignment problem, arXiv version dated March 5, 2024, Section Six, concluding remarks, item three, Equation Six dot One, PDF pages 30 and 31. The definitions of spectral order, decreasing diagonalization and majorization are on PDF pages 5, 7 and 8.",
+        "path": "README.md",
+        "prior_credit": "Alhejji and Knill pose the general question. They attribute the affirmative rank-one case for the second pair of operators to a characterization of separable states by M. A. Nielsen and J. Kempe, reference twenty of the paper.",
+        "revision": "66b8c54619c5fef6547d56caa2f9c9f1641e3bc6",
+        "sha256": "5ab8d30428f3b5307d889235239980d9b301f29aceefae7a7e002324e4580c67"
+      },
+      "state": "preparing",
+      "target_digest": "16c33c2f48db0088ad56626ea7d575550e378c7a69eaa69458001a733f21a88a"
+    }
+  }
 }
